@@ -1,0 +1,6 @@
+{
+  "name": "Anizo",
+  "description": "Anizo - Premium Anime Streaming, Movie Streaming, and Manga Reading Platform with an elegant Liquid Glass UI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

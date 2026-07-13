@@ -1,0 +1,298 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  
+  --color-brand-purple: #dc2626; /* premium red */
+  --color-brand-purple-hover: #b91c1c; /* dark red */
+  --color-brand-cyan: #ef4444; /* medium red */
+  --color-brand-cyan-hover: #dc2626; /* premium red hover */
+}
+
+/* Base styling */
+body {
+  background-color: #faf9f9; /* soft off-white background */
+  color: #1a1515; /* dark warm gray / charcoal */
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(250, 249, 249, 0.5);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(220, 38, 38, 0.25); /* transparent red */
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(220, 38, 38, 0.5);
+}
+
+/* Custom light-theme premium containers */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(220, 38, 38, 0.12); /* subtle red border */
+  box-shadow: 0 4px 30px -4px rgba(220, 38, 38, 0.05);
+}
+
+.glass-panel-light {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(220, 38, 38, 0.06);
+}
+
+.glass-button {
+  background: rgba(220, 38, 38, 0.08);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(220, 38, 38, 0.25);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  color: #dc2626;
+}
+
+.glass-button:hover {
+  background: rgba(220, 38, 38, 0.15);
+  border-color: rgba(220, 38, 38, 0.4);
+  box-shadow: 0 0 20px rgba(220, 38, 38, 0.15);
+}
+
+.glass-nav {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(32px) saturate(150%);
+  -webkit-backdrop-filter: blur(32px) saturate(150%);
+  border: 1px solid rgba(220, 38, 38, 0.15);
+  box-shadow: 0 10px 40px -10px rgba(220, 38, 38, 0.08);
+}
+
+.glow-purple {
+  box-shadow: 0 0 40px rgba(220, 38, 38, 0.08);
+}
+
+.glow-cyan {
+  box-shadow: 0 0 40px rgba(239, 68, 68, 0.08);
+}
+
+/* Custom Text Gradients */
+.text-gradient {
+  background: linear-gradient(135deg, #111827 0%, #dc2626 50%, #b91c1c 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-purple-cyan {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 40%, #b91c1c 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Apple Liquid Gloss Highlights */
+.liquid-highlight {
+  position: relative;
+  overflow: hidden;
+}
+
+.liquid-highlight::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.25),
+    transparent
+  );
+  transform: skewX(-25deg);
+  transition: 0.75s;
+}
+
+.liquid-highlight:hover::before {
+  left: 150%;
+}
+
+/* HIGH-CONTRAST LIGHT THEME GLOBAL OVERRIDES FOR DEEP GRAPHIC CONSISTENCY */
+/* Force light background elements and borders for all standard tags unless inside specific media players */
+.video-player-container *, .manga-canvas-container *, .player-panel * {
+  /* Keep players looking clean */
+}
+
+/* Overriding hardcoded text-white to text-gray-800, text-gray-400 to text-gray-500, etc. */
+/* EXCEPT when they are inside buttons, badges, active tabs, player overlays, etc. */
+.text-white:not(
+  button *,
+  button,
+  .bg-gradient-to-r *,
+  .bg-gradient-to-tr *,
+  .bg-red-600 *,
+  .bg-red-500 *,
+  .bg-purple-600 *,
+  .bg-rose-600 *,
+  .bg-rose-500 *,
+  .text-white-keep,
+  .active *,
+  [class*="bg-red"] *,
+  [class*="bg-rose"] *
+) {
+  color: #111827 !important;
+}
+
+.text-gray-100:not(
+  button *,
+  button,
+  .bg-gradient-to-r *,
+  .bg-gradient-to-tr *,
+  .bg-red-600 *,
+  .bg-red-500 *,
+  .text-white-keep,
+  .active *,
+  [class*="bg-red"] *,
+  [class*="bg-rose"] *
+) {
+  color: #1a1515 !important;
+}
+
+.text-gray-200:not(
+  button *,
+  button,
+  .bg-gradient-to-r *,
+  .bg-gradient-to-tr *,
+  .bg-red-600 *,
+  .bg-red-500 *,
+  .text-white-keep,
+  .active *,
+  [class*="bg-red"] *,
+  [class*="bg-rose"] *
+) {
+  color: #374151 !important;
+}
+
+.text-gray-300:not(
+  button *,
+  button,
+  .bg-gradient-to-r *,
+  .bg-gradient-to-tr *,
+  .bg-red-600 *,
+  .bg-red-500 *,
+  .text-white-keep,
+  .active *,
+  [class*="bg-red"] *,
+  [class*="bg-rose"] *
+) {
+  color: #4b5563 !important;
+}
+
+.text-gray-400:not(
+  button *,
+  button,
+  .bg-gradient-to-r *,
+  .bg-gradient-to-tr *,
+  .bg-red-600 *,
+  .bg-red-500 *,
+  .text-white-keep,
+  .active *,
+  [class*="bg-red"] *,
+  [class*="bg-rose"] *
+) {
+  color: #6b7280 !important;
+}
+
+/* Background overrides */
+.bg-white\/5 {
+  background-color: rgba(220, 38, 38, 0.04) !important;
+}
+.bg-white\/10 {
+  background-color: rgba(220, 38, 38, 0.08) !important;
+}
+.bg-white\/20 {
+  background-color: rgba(220, 38, 38, 0.15) !important;
+}
+.bg-black\/40 {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+  border: 1px solid rgba(220, 38, 38, 0.12) !important;
+}
+.bg-black\/20 {
+  background-color: rgba(0, 0, 0, 0.03) !important;
+}
+.bg-black\/60 {
+  background-color: rgba(255, 255, 255, 0.9) !important;
+  border: 1px solid rgba(220, 38, 38, 0.15) !important;
+}
+.border-white\/5 {
+  border-color: rgba(220, 38, 38, 0.1) !important;
+}
+.border-white\/10 {
+  border-color: rgba(220, 38, 38, 0.15) !important;
+}
+.border-white\/20 {
+  border-color: rgba(220, 38, 38, 0.22) !important;
+}
+
+/* Background Gradient and Solid Color overrides to ensure perfect light-theme presentation */
+.from-slate-950 {
+  --tw-gradient-from: #ffffff !important;
+}
+.to-slate-950 {
+  --tw-gradient-to: #faf9f9 !important;
+}
+.from-black {
+  --tw-gradient-from: rgba(255, 255, 255, 0) !important;
+}
+.to-black {
+  --tw-gradient-to: #faf9f9 !important;
+}
+.from-slate-950\/80 {
+  --tw-gradient-from: rgba(255, 255, 255, 0.95) !important;
+}
+.to-slate-950\/80 {
+  --tw-gradient-to: rgba(255, 255, 255, 0.95) !important;
+}
+.via-slate-950\/40 {
+  --tw-gradient-stops: var(--tw-gradient-from), rgba(255, 255, 255, 0.2) 50%, var(--tw-gradient-to) !important;
+}
+.bg-slate-950 {
+  background-color: #ffffff !important;
+  border-color: rgba(220, 38, 38, 0.12) !important;
+}
+.bg-slate-900 {
+  background-color: #f1f5f9 !important;
+}
+.bg-black {
+  background-color: #ffffff !important;
+}
+.bg-black\/80 {
+  background-color: rgba(255, 255, 255, 0.9) !important;
+}
+.bg-black\/40 {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+}
+.bg-slate-950\/80 {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+}
+.text-brand-purple {
+  color: #dc2626 !important;
+}
+.text-brand-cyan {
+  color: #ef4444 !important;
+}
+.bg-brand-purple\/10 {
+  background-color: rgba(220, 38, 38, 0.08) !important;
+}
+.border-brand-purple\/20 {
+  border-color: rgba(220, 38, 38, 0.15) !important;
+}
+
