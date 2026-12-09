@@ -19,3 +19,5 @@ View your app in AI Studio: https://ai.studio/apps/7e86fc13-d768-4548-9720-9052b
 3. Run the app:
    `npm run dev`
 it's taking some time so wait 
+
+time taking haa I'm cookind 
